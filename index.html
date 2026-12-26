@@ -6,6 +6,7 @@
 <title>ESL Houston | Inglés para el trabajo</title>
 <meta name="description" content="Clases de inglés para el trabajo para hispanohablantes: cursos grabados y clases en vivo 1 a 1.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M14%204h36a10%2010%200%200%201%2010%2010v26a10%2010%200%200%201-10%2010H30L14%2061V50a10%2010%200%200%201-10-10V14A10%2010%200%200%201%2014%204z%22%20fill%3D%22%230b6e69%22/%3E%3Cpath%20d%3D%22M32%2011l4.700%2011.53%2012.42.91-9.51%208.04%202.980%2012.09L32%2037l-10.580%206.57%202.980-12.09-9.51-8.040%2012.420-.91z%22%20fill%3D%22%23f2b544%22/%3E%3C/svg%3E">
 <style>
 /* layout: split hero with a phrasebook card, then skill, plan and step bands */
 :root{--ink:#0f2440;--muted:#526078;--bg:#fff;--soft:#f3f6fa;--accent:#0b6e69;--gold:#f2b544;--line:#dde4ee}
@@ -16,7 +17,7 @@ h1{font-size:clamp(2.2rem,5.5vw,3.6rem);margin:0 0 20px}h2{font-size:clamp(1.6re
 .wrap{max-width:1080px;margin:auto;padding-left:20px;padding-right:20px}
 header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
 header .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:14px}
-.logo{font-weight:800;font-size:1.25rem}.logo span{color:var(--accent)}
+.logo{font-weight:800;font-size:1.25rem;display:flex;align-items:center;gap:10px}.logo span{color:var(--accent)}
 .btn{display:inline-block;background:var(--accent);color:#fff;border:2px solid var(--accent);border-radius:8px;padding:11px 24px;font:600 1rem Inter,system-ui,sans-serif;text-decoration:none;text-align:center;cursor:pointer}
 .btn:hover{filter:brightness(1.1)}
 .btn.off{background:var(--soft);border-color:var(--line);color:var(--muted);cursor:default}
@@ -39,10 +40,14 @@ ol{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,2
 ol li{counter-increment:n;border-top:3px solid var(--accent);padding-top:16px;font-weight:500}
 ol li::before{content:counter(n);display:block;font:800 2rem "Plus Jakarta Sans",system-ui;color:var(--accent)}
 footer{background:var(--ink);color:#c9d5e8;padding:32px 0;font-size:.9rem}
+.quiz{max-width:680px}.quiz .card{display:block}#opts{display:grid;gap:10px;margin-top:20px}
+#opts button{text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:14px 18px;font:500 1rem Inter,system-ui,sans-serif;cursor:pointer}
+#opts button:hover{border-color:var(--accent)}
+details{max-width:780px;border-bottom:1px solid var(--line);padding:18px 0}summary{cursor:pointer;font-weight:600}
 </style>
 </head>
 <body>
-<header><div class="wrap"><span class="logo">ESL <span>Houston</span></span><button id="lang" class="btn"></button></div></header>
+<header><div class="wrap"><span class="logo"><svg width="36" height="36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M14 4h36a10 10 0 0 1 10 10v26a10 10 0 0 1-10 10H30L14 61V50a10 10 0 0 1-10-10V14A10 10 0 0 1 14 4z" fill="#0b6e69"/><path d="M32 11l4.700 11.53 12.42.91-9.51 8.04 2.980 12.09L32 37l-10.580 6.57 2.980-12.09-9.51-8.040 12.420-.91z" fill="#f2b544"/></svg>ESL <span>Houston</span></span><button id="lang" class="btn"></button></div></header>
 <main>
 <div class="hero"><div class="wrap">
 <div><h1 data-t="h1"></h1><p data-t="sub"></p><a class="btn" href="#planes" data-t="see"></a></div>
@@ -52,17 +57,23 @@ footer{background:var(--ink);color:#c9d5e8;padding:32px 0;font-size:.9rem}
 <div><strong lang="en">I'll be ten minutes late.</strong><small lang="es">Voy a llegar diez minutos tarde.</small></div>
 <div><strong lang="en">Can I take Friday off?</strong><small lang="es">¿Puedo tomar el viernes libre?</small></div>
 </div></div></div>
-<section class="band"><div class="wrap"><h2 data-t="learnH"></h2><div class="grid">
+<section class="band alt"><div class="wrap"><h2 data-t="learnH"></h2><div class="grid">
 <div class="card"><h3 data-t="a"></h3><p data-t="ap"></p></div>
 <div class="card"><h3 data-t="b"></h3><p data-t="bp"></p></div>
 <div class="card"><h3 data-t="c"></h3><p data-t="cp"></p></div>
 </div></div></section>
+<section class="band"><div class="wrap quiz"><h2 data-t="qH"></h2><p data-t="qP"></p><div class="card"><h3 id="q" aria-live="polite"></h3><div id="opts"></div></div></div></section>
 <section class="band alt" id="planes"><div class="wrap"><h2 data-t="plans"></h2><div class="grid plans">
 <div class="card"><h3 data-t="p1"></h3><p class="price" id="price1"></p><p data-t="p1per"></p><ul data-t="p1list"></ul><a class="btn" data-buy="course" data-t="buy1"></a></div>
 <div class="card top"><h3 data-t="p2"></h3><p class="price" id="price2"></p><p data-t="p2per"></p><ul data-t="p2list"></ul><a class="btn" data-buy="live" data-t="buy2"></a></div>
 </div></div></section>
 <section class="band"><div class="wrap"><h2 data-t="howH"></h2><ol data-t="how"></ol></div></section>
-<section class="band alt"><div class="wrap"><h2 data-t="contactH"></h2><p data-t="contactP"></p><a class="btn" id="mail" data-t="mail"></a></div></section>
+<section class="band alt"><div class="wrap"><h2 data-t="faqH"></h2>
+<details><summary data-t="f1"></summary><p data-t="f1a"></p></details>
+<details><summary data-t="f2"></summary><p data-t="f2a"></p></details>
+<details><summary data-t="f3"></summary><p data-t="f3a"></p></details>
+</div></section>
+<section class="band"><div class="wrap"><h2 data-t="contactH"></h2><p data-t="contactP"></p><a class="btn" id="mail" data-t="mail"></a></div></section>
 </main>
 <footer><div class="wrap">© 2026 ESL Houston</div></footer>
 <script>
@@ -76,13 +87,15 @@ const CONFIG = {
 };
 // ===== Text in both languages =====
 const T = {
-es:{toggle:"English",h1:"Habla inglés con confianza en tu trabajo",sub:"Clases de inglés para hispanohablantes, enfocadas en las conversaciones reales del trabajo.",see:"Ver planes",
+es:{toggle:"English",qH:"Prueba gratis: inglés del trabajo",qP:"Cinco preguntas rápidas. Es una práctica, no un examen oficial de nivel.",score:"Respuestas correctas:",low:"Puedes empezar con el curso grabado o pedir ayuda en clases 1 a 1.",high:"¡Buen trabajo! Las clases 1 a 1 te ayudan a practicar conversación.",again:"Intentar otra vez",
+faqH:"Preguntas frecuentes",f1:"¿Qué plan me conviene?",f1a:"El curso grabado es para estudiar por tu cuenta. El plan en vivo agrega práctica privada.",f2:"¿El plan en vivo incluye los videos?",f2a:"Sí, incluye el curso grabado.",f3:"¿Puedo escribir en español?",f3a:"Sí. Escríbeme en español o en inglés.",h1:"Habla inglés con confianza en tu trabajo",sub:"Clases de inglés para hispanohablantes, enfocadas en las conversaciones reales del trabajo.",see:"Ver planes",
 learnH:"Lo que vas a practicar",a:"Con tu jefe",ap:"Entender instrucciones, hacer preguntas y pedir un día libre.",b:"Con clientes y compañeros",bp:"Saludar, explicar un problema y ofrecer ayuda.",c:"Seguridad y crecimiento",cp:"Reportar riesgos, prepararte para entrevistas y pedir un aumento.",
 plans:"Planes",p1:"Curso grabado",p1per:"Pago único",p1list:["Lecciones en video","Estudia a tu ritmo","Vocabulario del trabajo"],buy1:"Comprar el curso",
 p2:"En vivo 1 a 1",p2per:"Paquete de 4 clases",p2list:["4 clases privadas por video","Práctica de tus situaciones reales","Incluye el curso grabado"],buy2:"Reservar clases",
 howH:"Cómo funciona",how:["Elige tu plan.","Paga en línea.","Mira tus lecciones o escoge el horario de tu clase."],
 contactH:"¿Preguntas?",contactP:"Escríbeme en español o en inglés.",mail:"Enviar correo",soon:"Muy pronto"},
-en:{toggle:"Español",h1:"Speak English with confidence at work",sub:"English classes for Spanish speakers, built around real workplace conversations.",see:"See plans",
+en:{toggle:"Español",qH:"Free workplace English check",qP:"Five quick questions. This is practice, not an official level test.",score:"Correct answers:",low:"You can start with the recorded course or get help in 1-on-1 classes.",high:"Nice work! 1-on-1 classes help you practice conversation.",again:"Try again",
+faqH:"Common questions",f1:"Which plan is right for me?",f1a:"The recorded course is for studying on your own. The live plan adds private practice.",f2:"Does the live plan include the videos?",f2a:"Yes, it includes the recorded course.",f3:"Can I write in Spanish?",f3a:"Yes. Write in Spanish or English.",h1:"Speak English with confidence at work",sub:"English classes for Spanish speakers, built around real workplace conversations.",see:"See plans",
 learnH:"What you will practice",a:"With your boss",ap:"Understand instructions, ask questions and request a day off.",b:"With customers and coworkers",bp:"Greet people, explain a problem and offer help.",c:"Safety and growth",cp:"Report hazards, prepare for interviews and ask for a raise.",
 plans:"Plans",p1:"Recorded course",p1per:"One-time payment",p1list:["Video lessons","Study at your own pace","Workplace vocabulary"],buy1:"Buy the course",
 p2:"Live 1-on-1",p2per:"Package of 4 classes",p2list:["4 private video classes","Practice your own work situations","Includes the recorded course"],buy2:"Book classes",
@@ -90,6 +103,24 @@ howH:"How it works",how:["Choose your plan.","Pay online.","Watch your lessons o
 contactH:"Questions?",contactP:"Write to me in Spanish or English.",mail:"Send an email",soon:"Coming soon"}
 };
 let lang="es";
+// Quiz: question, three answers, position of the right one (0, 1 or 2)
+const Q=[
+["Your boss speaks too fast. What do you say?",["Could you say that again, please?","You talk very fast no.","Repeat to me."],0],
+["You will arrive late. Choose the best message.",["I arrive late yesterday.","I'm going to be late.","I late."],1],
+["A customer needs help. What do you say?",["What you want?","Say me.","How can I help you?"],2],
+["You see water on the floor.",["Careful, the floor is wet.","The floor have water, careful you.","Is water the floor."],0],
+["You want a day off.",["Give me Friday.","Could I take Friday off?","I no come Friday."],1]];
+let n=0,hits=0;
+function quiz(){
+  const t=T[lang],done=n>=Q.length;
+  document.getElementById("q").textContent=done?`${t.score} ${hits}/${Q.length}. ${hits<4?t.low:t.high}`:`${n+1}/${Q.length}. ${Q[n][0]}`;
+  const list=done?[t.again]:Q[n][1];
+  document.getElementById("opts").replaceChildren(...list.map((x,i)=>{
+    const b=Object.assign(document.createElement("button"),{textContent:x,type:"button"});
+    b.onclick=()=>{if(done){n=0;hits=0}else{if(i===Q[n][2])hits++;n++}quiz()};
+    return b;
+  }));
+}
 function render(){
   const t=T[lang];
   document.documentElement.lang=lang;
@@ -106,6 +137,7 @@ function render(){
     if(url) a.href=url; else {a.classList.add("off");a.textContent=t.soon;}
     if(url) a.classList.remove("off");
   });
+  quiz();
   const m=document.getElementById("mail");
   if(CONFIG.email) m.href="mailto:"+CONFIG.email; else {m.classList.add("off");m.textContent=t.soon;}
 }
