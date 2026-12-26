@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ESL Houston | Inglés para el trabajo</title>
+<meta name="description" content="Clases de inglés para el trabajo para hispanohablantes: cursos grabados y clases en vivo 1 a 1.">
+<style>
+:root{--ink:#14213d;--bg:#fbf8f2;--card:#fff;--accent:#c8461f;--line:#e6ded0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 system-ui,sans-serif}
+.wrap{max-width:960px;margin:auto;padding:0 20px}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:16px}
+h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.1;margin:.3em 0}
+h2{margin-top:0}section{padding:48px 0;border-top:1px solid var(--line)}
+.btn{display:inline-block;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:12px 22px;font:600 1rem system-ui;text-decoration:none;cursor:pointer}
+.btn.off{background:#8a8a8a;cursor:default}
+#lang{background:none;border:1px solid var(--ink);color:var(--ink)}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column}
+.card.top{border:3px solid var(--accent)}.card ul{flex:1;padding-left:20px}
+.price{font-size:2.2rem;font-weight:700;margin:0}
+footer{padding:32px 0;font-size:.9rem}
+</style>
+</head>
+<body>
+<header><div class="wrap"><strong>ESL Houston</strong><button id="lang" class="btn"></button></div></header>
+<main class="wrap">
+<section style="border:0">
+<h1 data-t="h1"></h1><p data-t="sub"></p><a class="btn" href="#planes" data-t="see"></a>
+</section>
+<section><h2 data-t="learnH"></h2><div class="grid">
+<div class="card"><h3 data-t="a"></h3><p data-t="ap"></p></div>
+<div class="card"><h3 data-t="b"></h3><p data-t="bp"></p></div>
+<div class="card"><h3 data-t="c"></h3><p data-t="cp"></p></div>
+</div></section>
+<section id="planes"><h2 data-t="plans"></h2><div class="grid">
+<div class="card"><h3 data-t="p1"></h3><p class="price" id="price1"></p><p data-t="p1per"></p><ul data-t="p1list"></ul><a class="btn" data-buy="course" data-t="buy1"></a></div>
+<div class="card top"><h3 data-t="p2"></h3><p class="price" id="price2"></p><p data-t="p2per"></p><ul data-t="p2list"></ul><a class="btn" data-buy="live" data-t="buy2"></a></div>
+</div></section>
+<section><h2 data-t="howH"></h2><ol data-t="how"></ol></section>
+<section><h2 data-t="contactH"></h2><p data-t="contactP"></p><a class="btn" id="mail" data-t="mail"></a></section>
+</main>
+<footer class="wrap">© 2026 ESL Houston</footer>
+<script>
+// ===== EDIT THIS PART =====
+const CONFIG = {
+  coursePrice: "$49",
+  livePrice: "$180",
+  courseLink: "",   // checkout link from your course platform (https://...)
+  liveLink: "",     // booking + payment link (https://...)
+  email: ""         // your business email
+};
+// ===== Text in both languages =====
+const T = {
+es:{toggle:"English",h1:"Habla inglés con confianza en tu trabajo",sub:"Clases de inglés para hispanohablantes, enfocadas en las conversaciones reales del trabajo.",see:"Ver planes",
+learnH:"Lo que vas a practicar",a:"Con tu jefe",ap:"Entender instrucciones, hacer preguntas y pedir un día libre.",b:"Con clientes y compañeros",bp:"Saludar, explicar un problema y ofrecer ayuda.",c:"Seguridad y crecimiento",cp:"Reportar riesgos, prepararte para entrevistas y pedir un aumento.",
+plans:"Planes",p1:"Curso grabado",p1per:"Pago único",p1list:["Lecciones en video","Estudia a tu ritmo","Vocabulario del trabajo"],buy1:"Comprar el curso",
+p2:"En vivo 1 a 1",p2per:"Paquete de 4 clases",p2list:["4 clases privadas por video","Práctica de tus situaciones reales","Incluye el curso grabado"],buy2:"Reservar clases",
+howH:"Cómo funciona",how:["Elige tu plan.","Paga en línea.","Mira tus lecciones o escoge el horario de tu clase."],
+contactH:"¿Preguntas?",contactP:"Escríbeme en español o en inglés.",mail:"Enviar correo",soon:"Muy pronto"},
+en:{toggle:"Español",h1:"Speak English with confidence at work",sub:"English classes for Spanish speakers, built around real workplace conversations.",see:"See plans",
+learnH:"What you will practice",a:"With your boss",ap:"Understand instructions, ask questions and request a day off.",b:"With customers and coworkers",bp:"Greet people, explain a problem and offer help.",c:"Safety and growth",cp:"Report hazards, prepare for interviews and ask for a raise.",
+plans:"Plans",p1:"Recorded course",p1per:"One-time payment",p1list:["Video lessons","Study at your own pace","Workplace vocabulary"],buy1:"Buy the course",
+p2:"Live 1-on-1",p2per:"Package of 4 classes",p2list:["4 private video classes","Practice your own work situations","Includes the recorded course"],buy2:"Book classes",
+howH:"How it works",how:["Choose your plan.","Pay online.","Watch your lessons or pick your class time."],
+contactH:"Questions?",contactP:"Write to me in Spanish or English.",mail:"Send an email",soon:"Coming soon"}
+};
+let lang="es";
+function render(){
+  const t=T[lang];
+  document.documentElement.lang=lang;
+  document.getElementById("lang").textContent=t.toggle;
+  document.querySelectorAll("[data-t]").forEach(el=>{
+    const v=t[el.dataset.t];
+    if(Array.isArray(v)) el.replaceChildren(...v.map(x=>Object.assign(document.createElement("li"),{textContent:x})));
+    else el.textContent=v;
+  });
+  document.getElementById("price1").textContent=CONFIG.coursePrice;
+  document.getElementById("price2").textContent=CONFIG.livePrice;
+  document.querySelectorAll("[data-buy]").forEach(a=>{
+    const url=CONFIG[a.dataset.buy+"Link"];
+    if(url) a.href=url; else {a.classList.add("off");a.textContent=t.soon;}
+    if(url) a.classList.remove("off");
+  });
+  const m=document.getElementById("mail");
+  if(CONFIG.email) m.href="mailto:"+CONFIG.email; else {m.classList.add("off");m.textContent=t.soon;}
+}
+document.getElementById("lang").onclick=()=>{lang=lang==="es"?"en":"es";render();};
+render();
+</script>
+</body>
+</html>
