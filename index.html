@@ -53,6 +53,22 @@ details{max-width:780px;border-bottom:1px solid var(--line);padding:18px 0}summa
 [hidden]{display:none!important}
 .grid.phrases{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* friendly style: white hero, bright chunky buttons, big rounded type */
+:root{--ink:#1f2a44;--accent:#087f5b;--gold:#ffc83d}
+.hero{background:linear-gradient(180deg,#effcf6,#fff);color:var(--ink)}
+.hero p{color:var(--muted);font-size:1.25rem}
+h1{font-size:clamp(2.5rem,6.5vw,4.2rem)}h2{text-align:center}
+.quiz>p{text-align:center}
+.btn,.hero .btn{background:var(--accent);border-color:var(--accent);color:#fff;border-radius:16px;box-shadow:0 5px 0 #05553d;font-weight:700;padding:14px 32px}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #05553d}
+#lang{background:#fff;color:var(--accent);border:2px solid var(--line);box-shadow:0 3px 0 var(--line);padding:6px 16px}
+.btn.off,.btn.off:active{background:#eef1f5;border-color:#eef1f5;color:var(--muted);box-shadow:0 5px 0 #d5dbe4;transform:none}
+.card,#opts button{border-width:2px}#opts button{border-radius:16px;box-shadow:0 4px 0 var(--line)}
+.card{box-shadow:0 5px 0 var(--line)}.card.top{box-shadow:0 7px 0 var(--accent)}
+.art circle[fill="#ffffff14"]{fill:#d9f5e8}
+.plans,.quiz,details{margin-left:auto;margin-right:auto}
+.art rect[fill="#fff"],.art path[fill="#fff"]{stroke:#b9e4d0;stroke-width:2}
+h2[data-t="contactH"],p[data-t="contactP"]{text-align:center}#mail{display:block;width:max-content;margin:auto}
 </style>
 </head>
 <body>
