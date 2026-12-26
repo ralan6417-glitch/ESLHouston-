@@ -5,43 +5,66 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ESL Houston | Inglés para el trabajo</title>
 <meta name="description" content="Clases de inglés para el trabajo para hispanohablantes: cursos grabados y clases en vivo 1 a 1.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap">
 <style>
-:root{--ink:#14213d;--bg:#fbf8f2;--card:#fff;--accent:#c8461f;--line:#e6ded0}
+/* layout: split hero with a phrasebook card, then skill, plan and step bands */
+:root{--ink:#0f2440;--muted:#526078;--bg:#fff;--soft:#f3f6fa;--accent:#0b6e69;--gold:#f2b544;--line:#dde4ee}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 system-ui,sans-serif}
-.wrap{max-width:960px;margin:auto;padding:0 20px}
-header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:16px}
-h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.1;margin:.3em 0}
-h2{margin-top:0}section{padding:48px 0;border-top:1px solid var(--line)}
-.btn{display:inline-block;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:12px 22px;font:600 1rem system-ui;text-decoration:none;cursor:pointer}
-.btn.off{background:#8a8a8a;cursor:default}
-#lang{background:none;border:1px solid var(--ink);color:var(--ink)}
-.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column}
-.card.top{border:3px solid var(--accent)}.card ul{flex:1;padding-left:20px}
-.price{font-size:2.2rem;font-weight:700;margin:0}
-footer{padding:32px 0;font-size:.9rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif}
+h1,h2,h3,.logo,.price{font-family:"Plus Jakarta Sans",system-ui,sans-serif;line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(2.2rem,5.5vw,3.6rem);margin:0 0 20px}h2{font-size:clamp(1.6rem,3.5vw,2.2rem);margin:0 0 32px}h3{font-size:1.25rem;margin:0 0 8px}
+.wrap{max-width:1080px;margin:auto;padding-left:20px;padding-right:20px}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:14px}
+.logo{font-weight:800;font-size:1.25rem}.logo span{color:var(--accent)}
+.btn{display:inline-block;background:var(--accent);color:#fff;border:2px solid var(--accent);border-radius:8px;padding:11px 24px;font:600 1rem Inter,system-ui,sans-serif;text-decoration:none;text-align:center;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.btn.off{background:var(--soft);border-color:var(--line);color:var(--muted);cursor:default}
+#lang{background:transparent;color:var(--ink);border:1px solid var(--line);padding:7px 16px}
+.hero{background:var(--ink);color:#fff}
+.hero .wrap{display:grid;gap:48px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));align-items:center;padding-block:80px}
+.hero p{color:#c9d5e8;font-size:1.15rem;margin:0 0 32px}
+.hero .btn{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.phrases{background:#fff;color:var(--ink);border-radius:16px;padding:8px 28px;box-shadow:0 24px 60px #0005}
+.phrases div{padding:20px 0;border-bottom:1px solid var(--line)}.phrases div:last-child{border:0}
+.phrases strong{display:block;font-size:1.15rem}.phrases small{color:var(--muted);font-size:.95rem}
+section.band{padding:80px 0;scroll-margin-top:64px}section.alt{background:var(--soft)}
+.grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:32px;display:flex;flex-direction:column}
+.card p{margin:0;color:var(--muted)}
+.plans{max-width:780px}.card.top{border:2px solid var(--accent);box-shadow:0 16px 40px #0b6e6922}
+.card ul{flex:1;list-style:none;padding:0;margin:24px 0}.card li{padding:6px 0}.card li::before{content:"✓";color:var(--accent);font-weight:700;margin-right:10px}
+.card .price{font-size:3rem;font-weight:800;color:var(--ink);margin:8px 0 0}
+ol{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));padding:0;margin:0;list-style:none;counter-reset:n}
+ol li{counter-increment:n;border-top:3px solid var(--accent);padding-top:16px;font-weight:500}
+ol li::before{content:counter(n);display:block;font:800 2rem "Plus Jakarta Sans",system-ui;color:var(--accent)}
+footer{background:var(--ink);color:#c9d5e8;padding:32px 0;font-size:.9rem}
 </style>
 </head>
 <body>
-<header><div class="wrap"><strong>ESL Houston</strong><button id="lang" class="btn"></button></div></header>
-<main class="wrap">
-<section style="border:0">
-<h1 data-t="h1"></h1><p data-t="sub"></p><a class="btn" href="#planes" data-t="see"></a>
-</section>
-<section><h2 data-t="learnH"></h2><div class="grid">
+<header><div class="wrap"><span class="logo">ESL <span>Houston</span></span><button id="lang" class="btn"></button></div></header>
+<main>
+<div class="hero"><div class="wrap">
+<div><h1 data-t="h1"></h1><p data-t="sub"></p><a class="btn" href="#planes" data-t="see"></a></div>
+<div class="phrases">
+<div><strong lang="en">Could you repeat that, please?</strong><small lang="es">¿Puede repetirlo, por favor?</small></div>
+<div><strong lang="en">I need help with this.</strong><small lang="es">Necesito ayuda con esto.</small></div>
+<div><strong lang="en">I'll be ten minutes late.</strong><small lang="es">Voy a llegar diez minutos tarde.</small></div>
+<div><strong lang="en">Can I take Friday off?</strong><small lang="es">¿Puedo tomar el viernes libre?</small></div>
+</div></div></div>
+<section class="band"><div class="wrap"><h2 data-t="learnH"></h2><div class="grid">
 <div class="card"><h3 data-t="a"></h3><p data-t="ap"></p></div>
 <div class="card"><h3 data-t="b"></h3><p data-t="bp"></p></div>
 <div class="card"><h3 data-t="c"></h3><p data-t="cp"></p></div>
-</div></section>
-<section id="planes"><h2 data-t="plans"></h2><div class="grid">
+</div></div></section>
+<section class="band alt" id="planes"><div class="wrap"><h2 data-t="plans"></h2><div class="grid plans">
 <div class="card"><h3 data-t="p1"></h3><p class="price" id="price1"></p><p data-t="p1per"></p><ul data-t="p1list"></ul><a class="btn" data-buy="course" data-t="buy1"></a></div>
 <div class="card top"><h3 data-t="p2"></h3><p class="price" id="price2"></p><p data-t="p2per"></p><ul data-t="p2list"></ul><a class="btn" data-buy="live" data-t="buy2"></a></div>
-</div></section>
-<section><h2 data-t="howH"></h2><ol data-t="how"></ol></section>
-<section><h2 data-t="contactH"></h2><p data-t="contactP"></p><a class="btn" id="mail" data-t="mail"></a></section>
+</div></div></section>
+<section class="band"><div class="wrap"><h2 data-t="howH"></h2><ol data-t="how"></ol></div></section>
+<section class="band alt"><div class="wrap"><h2 data-t="contactH"></h2><p data-t="contactP"></p><a class="btn" id="mail" data-t="mail"></a></div></section>
 </main>
-<footer class="wrap">© 2026 ESL Houston</footer>
+<footer><div class="wrap">© 2026 ESL Houston</div></footer>
 <script>
 // ===== EDIT THIS PART =====
 const CONFIG = {
