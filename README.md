@@ -15,3 +15,6 @@ In Cloudflare, create a Pages project, connect this repository, leave the build 
 
 ## Videos
 Do not put paid videos in this repository: it is public. Host them on a course platform that requires payment.
+
+## Photos
+Upload `hero.jpg` (you teaching, landscape) and `teacher.jpg` (your face) next to `index.html`. Fill in `aboutEs` and `aboutEn` to show the About section. Use only photos you have permission to publish.

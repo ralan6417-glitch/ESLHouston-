@@ -44,6 +44,15 @@ footer{background:var(--ink);color:#c9d5e8;padding:32px 0;font-size:.9rem}
 #opts button{text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:14px 18px;font:500 1rem Inter,system-ui,sans-serif;cursor:pointer}
 #opts button:hover{border-color:var(--accent)}
 details{max-width:780px;border-bottom:1px solid var(--line);padding:18px 0}summary{cursor:pointer;font-weight:600}
+.hero{background:radial-gradient(circle at 85% 15%,#0b6e69 0,#0f2440 55%)}
+.art{display:block;width:100%;height:auto}.photo{border-radius:28px;aspect-ratio:6/5;object-fit:cover}
+.btn{border-radius:999px}.card{border-radius:24px;box-shadow:0 10px 30px #0f24400d;transition:transform .2s}.grid:not(.phrases)>.card:hover{transform:translateY(-4px)}
+.ico{width:52px;height:52px;padding:12px;border-radius:16px;background:#0b6e6918;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:20px}
+.phrases{box-shadow:none;background:none;padding:0;gap:16px}.phrases div,.phrases div:last-child{border:1px solid var(--line);border-radius:20px 20px 20px 4px;padding:22px;background:var(--soft)}
+.about{display:flex;flex-wrap:wrap;gap:40px;align-items:center}.about img{width:260px;height:260px;border-radius:50%;object-fit:cover}.about div{flex:1;min-width:min(100%,280px)}
+[hidden]{display:none!important}
+.grid.phrases{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -51,18 +60,20 @@ details{max-width:780px;border-bottom:1px solid var(--line);padding:18px 0}summa
 <main>
 <div class="hero"><div class="wrap">
 <div><h1 data-t="h1"></h1><p data-t="sub"></p><a class="btn" href="#planes" data-t="see"></a></div>
-<div class="phrases">
+<div><svg class="art" viewBox="0 0 480 400" role="img" aria-label="Two coworkers talking in English"><circle cx="240" cy="220" r="180" fill="#ffffff14"/><g transform="translate(135 300)"><path d="M-78 100v-56c0-40 30-66 78-66s78 26 78 66v56z" fill="#0b6e69"/><rect x="-15" y="-52" width="30" height="40" rx="14" fill="#c98a62"/><circle cy="-85" r="42" fill="#c98a62"/><path d="M-46 -112a46 42 0 0 1 92 0z" fill="#f2b544"/><rect x="-56" y="-116" width="112" height="10" rx="5" fill="#f2b544"/><circle cx="-14" cy="-84" r="4" fill="#0f2440"/><circle cx="14" cy="-84" r="4" fill="#0f2440"/><path d="M-14 -66q14 12 28 0" stroke="#0f2440" stroke-width="4" fill="none" stroke-linecap="round"/></g><g transform="translate(345 300)"><path d="M-78 100v-56c0-40 30-66 78-66s78 26 78 66v56z" fill="#4a6fa5"/><rect x="-15" y="-52" width="30" height="40" rx="14" fill="#e2ab84"/><circle cy="-85" r="42" fill="#e2ab84"/><path d="M-44 -92c-6-62 94-62 88 0c-14-4-22-22-26-30c-14 18-38 28-62 30z" fill="#3b2417"/><circle cx="-14" cy="-84" r="4" fill="#0f2440"/><circle cx="14" cy="-84" r="4" fill="#0f2440"/><path d="M-14 -66q14 12 28 0" stroke="#0f2440" stroke-width="4" fill="none" stroke-linecap="round"/></g><rect x="24" y="42" width="230" height="50" rx="25" fill="#fff"/><path d="M120 88l8 20l18 -20z" fill="#fff"/><text x="139.0" y="74" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="18" font-weight="600" fill="#0f2440">How can I help?</text><rect x="262" y="100" width="196" height="50" rx="25" fill="#f2b544"/><path d="M330 146l8 20l18 -20z" fill="#f2b544"/><text x="360.0" y="132" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="18" font-weight="600" fill="#0f2440">Thank you!</text></svg><img class="art photo" src="hero.jpg" alt="" hidden></div></div></div>
+<section class="band"><div class="wrap"><div class="phrases grid">
 <div><strong lang="en">Could you repeat that, please?</strong><small lang="es">¿Puede repetirlo, por favor?</small></div>
 <div><strong lang="en">I need help with this.</strong><small lang="es">Necesito ayuda con esto.</small></div>
 <div><strong lang="en">I'll be ten minutes late.</strong><small lang="es">Voy a llegar diez minutos tarde.</small></div>
 <div><strong lang="en">Can I take Friday off?</strong><small lang="es">¿Puedo tomar el viernes libre?</small></div>
-</div></div></div>
+</div></div></section>
 <section class="band alt"><div class="wrap"><h2 data-t="learnH"></h2><div class="grid">
-<div class="card"><h3 data-t="a"></h3><p data-t="ap"></p></div>
-<div class="card"><h3 data-t="b"></h3><p data-t="bp"></p></div>
-<div class="card"><h3 data-t="c"></h3><p data-t="cp"></p></div>
+<div class="card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><h3 data-t="a"></h3><p data-t="ap"></p></div>
+<div class="card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.500"/><path d="M2 20c0-8 12-8 12 0M15 14c5-1 7 2 7 6"/></svg><h3 data-t="b"></h3><p data-t="bp"></p></div>
+<div class="card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19l6-6 4 4 6-8M15 9h5v5"/></svg><h3 data-t="c"></h3><p data-t="cp"></p></div>
 </div></div></section>
 <section class="band"><div class="wrap quiz"><h2 data-t="qH"></h2><p data-t="qP"></p><div class="card"><h3 id="q" aria-live="polite"></h3><div id="opts"></div></div></div></section>
+<section class="band" id="about" hidden><div class="wrap about"><img id="teacher" src="teacher.jpg" alt="" hidden><div><h2 data-t="aboutH"></h2><p id="bio"></p></div></div></section>
 <section class="band alt" id="planes"><div class="wrap"><h2 data-t="plans"></h2><div class="grid plans">
 <div class="card"><h3 data-t="p1"></h3><p class="price" id="price1"></p><p data-t="p1per"></p><ul data-t="p1list"></ul><a class="btn" data-buy="course" data-t="buy1"></a></div>
 <div class="card top"><h3 data-t="p2"></h3><p class="price" id="price2"></p><p data-t="p2per"></p><ul data-t="p2list"></ul><a class="btn" data-buy="live" data-t="buy2"></a></div>
@@ -83,18 +94,20 @@ const CONFIG = {
   livePrice: "$180",
   courseLink: "",   // checkout link from your course platform (https://...)
   liveLink: "",     // booking + payment link (https://...)
-  email: ""         // your business email
+  email: "",        // your business email
+  aboutEs: "",      // short bio in Spanish (the About section appears when filled in)
+  aboutEn: ""       // short bio in English
 };
 // ===== Text in both languages =====
 const T = {
-es:{toggle:"English",qH:"Prueba gratis: inglés del trabajo",qP:"Cinco preguntas rápidas. Es una práctica, no un examen oficial de nivel.",score:"Respuestas correctas:",low:"Puedes empezar con el curso grabado o pedir ayuda en clases 1 a 1.",high:"¡Buen trabajo! Las clases 1 a 1 te ayudan a practicar conversación.",again:"Intentar otra vez",
+es:{toggle:"English",aboutH:"Sobre mí",qH:"Prueba gratis: inglés del trabajo",qP:"Cinco preguntas rápidas. Es una práctica, no un examen oficial de nivel.",score:"Respuestas correctas:",low:"Puedes empezar con el curso grabado o pedir ayuda en clases 1 a 1.",high:"¡Buen trabajo! Las clases 1 a 1 te ayudan a practicar conversación.",again:"Intentar otra vez",
 faqH:"Preguntas frecuentes",f1:"¿Qué plan me conviene?",f1a:"El curso grabado es para estudiar por tu cuenta. El plan en vivo agrega práctica privada.",f2:"¿El plan en vivo incluye los videos?",f2a:"Sí, incluye el curso grabado.",f3:"¿Puedo escribir en español?",f3a:"Sí. Escríbeme en español o en inglés.",h1:"Habla inglés con confianza en tu trabajo",sub:"Clases de inglés para hispanohablantes, enfocadas en las conversaciones reales del trabajo.",see:"Ver planes",
 learnH:"Lo que vas a practicar",a:"Con tu jefe",ap:"Entender instrucciones, hacer preguntas y pedir un día libre.",b:"Con clientes y compañeros",bp:"Saludar, explicar un problema y ofrecer ayuda.",c:"Seguridad y crecimiento",cp:"Reportar riesgos, prepararte para entrevistas y pedir un aumento.",
 plans:"Planes",p1:"Curso grabado",p1per:"Pago único",p1list:["Lecciones en video","Estudia a tu ritmo","Vocabulario del trabajo"],buy1:"Comprar el curso",
 p2:"En vivo 1 a 1",p2per:"Paquete de 4 clases",p2list:["4 clases privadas por video","Práctica de tus situaciones reales","Incluye el curso grabado"],buy2:"Reservar clases",
 howH:"Cómo funciona",how:["Elige tu plan.","Paga en línea.","Mira tus lecciones o escoge el horario de tu clase."],
 contactH:"¿Preguntas?",contactP:"Escríbeme en español o en inglés.",mail:"Enviar correo",soon:"Muy pronto"},
-en:{toggle:"Español",qH:"Free workplace English check",qP:"Five quick questions. This is practice, not an official level test.",score:"Correct answers:",low:"You can start with the recorded course or get help in 1-on-1 classes.",high:"Nice work! 1-on-1 classes help you practice conversation.",again:"Try again",
+en:{toggle:"Español",aboutH:"About me",qH:"Free workplace English check",qP:"Five quick questions. This is practice, not an official level test.",score:"Correct answers:",low:"You can start with the recorded course or get help in 1-on-1 classes.",high:"Nice work! 1-on-1 classes help you practice conversation.",again:"Try again",
 faqH:"Common questions",f1:"Which plan is right for me?",f1a:"The recorded course is for studying on your own. The live plan adds private practice.",f2:"Does the live plan include the videos?",f2a:"Yes, it includes the recorded course.",f3:"Can I write in Spanish?",f3a:"Yes. Write in Spanish or English.",h1:"Speak English with confidence at work",sub:"English classes for Spanish speakers, built around real workplace conversations.",see:"See plans",
 learnH:"What you will practice",a:"With your boss",ap:"Understand instructions, ask questions and request a day off.",b:"With customers and coworkers",bp:"Greet people, explain a problem and offer help.",c:"Safety and growth",cp:"Report hazards, prepare for interviews and ask for a raise.",
 plans:"Plans",p1:"Recorded course",p1per:"One-time payment",p1list:["Video lessons","Study at your own pace","Workplace vocabulary"],buy1:"Buy the course",
@@ -137,11 +150,19 @@ function render(){
     if(url) a.href=url; else {a.classList.add("off");a.textContent=t.soon;}
     if(url) a.classList.remove("off");
   });
+  const bio=lang==="es"?CONFIG.aboutEs:CONFIG.aboutEn;
+  document.getElementById("bio").textContent=bio;
+  document.getElementById("about").hidden=!bio;
   quiz();
   const m=document.getElementById("mail");
   if(CONFIG.email) m.href="mailto:"+CONFIG.email; else {m.classList.add("off");m.textContent=t.soon;}
 }
 document.getElementById("lang").onclick=()=>{lang=lang==="es"?"en":"es";render();};
+// Your photos show up once hero.jpg and teacher.jpg are next to this file
+document.querySelectorAll("img.photo,#teacher").forEach(img=>{
+  const show=()=>{img.hidden=false;if(img.classList.contains("photo"))img.previousElementSibling.style.display="none"};
+  if(img.complete&&img.naturalWidth)show();else img.onload=show;
+});
 render();
 </script>
 </body>
